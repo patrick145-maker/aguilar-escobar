@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aguilar Escobar | Marquería y Accesorios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="banner">
+    <h1>
+      <span>Bienvenidos a</span>
+      Marquería y Accesorios
+      <strong>Aguilar Escobar</strong>
+    </h1>
+    <a class="boton" href="#productos">Ver productos</a>
+  </header>
+
+  <main id="productos">
+    <h2>Mira nuestros productos</h2>
+    <p class="intro">Elige un producto y consúltanos por WhatsApp.</p>
+    <nav id="menu" aria-label="Secciones"></nav>
+    <div id="catalogo"></div>
+  </main>
+
+  <footer>
+    <p class="marca">Aguilar Escobar</p>
+    <p>Marquería y Accesorios</p>
+    <p>WhatsApp: +591 71526252</p>
+  </footer>
+
+  <dialog id="consulta" aria-labelledby="c-nombre">
+    <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+    <img id="c-foto" alt="">
+    <h3 id="c-nombre"></h3>
+    <p id="c-precio"></p>
+    <div id="antes">
+      <label for="c-mensaje">Tu mensaje (puedes cambiarlo)</label>
+      <textarea id="c-mensaje" rows="4"></textarea>
+      <p class="nota">Estás a punto de escribirnos. El nombre del producto se añade solo y un asesor se comunicará contigo.</p>
+      <a id="c-enviar" class="whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    </div>
+    <p id="despues" hidden>Se abrió WhatsApp. Pulsa enviar allí y un asesor se comunicará contigo.</p>
+  </dialog>
+
+  <script src="js/productos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

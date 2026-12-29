@@ -1,0 +1,63 @@
+:root { --tinta:#101d3d; --azul:#14389c; --rojo:#c3142f; --papel:#f5f5f7; --linea:#dddde4; --verde:#0f7a43; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:Figtree, Arial, sans-serif; background:var(--papel); color:var(--tinta); line-height:1.5; }
+h1, h2, h3, .marca { font-family:Fraunces, Georgia, serif; line-height:1.2; }
+
+/* Banner enmarcado como un cuadro, con el triángulo del logo de fondo */
+.banner {
+  position:relative; isolation:isolate; min-height:92vh; background:#fff;
+  border:18px solid var(--tinta); outline:1px solid #b9bccb; outline-offset:-32px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  gap:2.5rem; padding:3rem 2rem; text-align:center;
+}
+.banner::before {
+  content:""; position:absolute; inset:7vh 2rem; z-index:-1;
+  background:url("../img/triangulo.jpg") center / contain no-repeat;
+  mix-blend-mode:multiply; opacity:.22;
+}
+h1 { font-size:clamp(1.8rem,5vw,3.5rem); font-weight:500; }
+h1 span { display:block; font:500 1.1rem Figtree, Arial, sans-serif; margin-bottom:1rem; }
+h1 strong { display:block; font-size:1.35em; color:var(--rojo); }
+.boton { background:var(--tinta); color:#fff; padding:.9rem 2.2rem; text-decoration:none; font-weight:700; }
+.boton:hover { background:var(--azul); }
+
+main { max-width:1140px; margin:auto; padding:4rem 1.1rem; }
+h2 { font-size:clamp(1.8rem,4vw,2.7rem); text-align:center; }
+.intro { text-align:center; margin-top:.5rem; }
+#menu { position:sticky; top:0; z-index:5; background:var(--papel); display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; padding:1rem 0; margin-bottom:2rem; }
+#menu button { font:500 .9rem Figtree, Arial, sans-serif; color:var(--tinta); background:#fff; border:1px solid var(--linea); border-radius:30px; padding:.45rem 1rem; cursor:pointer; }
+#menu button[aria-pressed="true"] { background:var(--tinta); border-color:var(--tinta); color:#fff; }
+
+section { margin-bottom:3.5rem; }
+section h3 { font-size:1.6rem; padding-bottom:.5rem; margin-bottom:1.5rem; border-bottom:1px solid var(--linea); box-shadow:0 1px 0 var(--azul); }
+.rejilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:1rem; }
+.producto { display:flex; flex-direction:column; background:#fff; border:1px solid var(--linea); padding:.7rem; transition:box-shadow .2s; }
+.producto:hover { box-shadow:0 10px 24px #101d3d22; }
+.foto { aspect-ratio:1; }
+.foto img { width:100%; height:100%; object-fit:contain; }
+h4 { font-size:1rem; margin:.75rem 0 .25rem; }
+.precio { font-weight:700; font-size:1.15rem; color:var(--azul); }
+.precio del { font-weight:400; color:#666; font-size:.85rem; }
+.si, .no { font-size:.8rem; margin-bottom:.75rem; }
+.si { color:var(--verde); }
+.no { color:var(--rojo); }
+.codigo { font-size:.75rem; color:#666; }
+
+.pedir, .whatsapp { display:block; width:100%; text-align:center; background:var(--verde); color:#fff; border:0; font:700 .95rem Figtree, Arial, sans-serif; padding:.7rem; cursor:pointer; text-decoration:none; }
+.pedir { margin-top:auto; }
+.pedir:hover, .whatsapp:hover { background:#0a5c32; }
+
+dialog { margin:auto; width:min(420px,94vw); max-height:92vh; border:8px solid var(--tinta); padding:1.25rem; color:var(--tinta); text-align:center; }
+dialog::backdrop { background:#101d3dbb; }
+dialog img { width:160px; height:160px; object-fit:contain; }
+dialog label { display:block; text-align:left; font-weight:700; margin:1rem 0 .3rem; }
+textarea { width:100%; font:inherit; padding:.6rem; border:1px solid #999; }
+.nota { font-size:.85rem; margin:.6rem 0 .9rem; }
+.cerrar { position:absolute; top:.3rem; right:.7rem; border:0; background:none; font-size:1.8rem; cursor:pointer; }
+#despues { margin-top:1.25rem; font-weight:700; }
+
+footer { background:var(--tinta); color:#fff; text-align:center; padding:3rem 1rem; }
+.marca { font-size:1.6rem; }
+@media (max-width:640px) { #menu { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; } #menu button { flex:none; } .banner { border-width:10px; outline-offset:-20px; } }
+.foto img, dialog img { border-radius:12%; }
