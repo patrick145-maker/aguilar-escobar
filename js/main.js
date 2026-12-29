@@ -47,10 +47,6 @@ catalogo.querySelectorAll(".producto").forEach(tarjeta => {
 
 function actualizarEnlace() {
   let texto = `${$("c-mensaje").value.trim()}\n\nProducto: ${elegido.nombre}\nCódigo: ${codigo(elegido)}\nPrecio: ${bs(elegido.precio)}`;
-  // El enlace de la foto solo sirve cuando la página está publicada en internet
-  if (location.protocol.startsWith("http") && !["localhost", "127.0.0.1"].includes(location.hostname)) {
-    texto += `\nFoto: ${new URL(elegido.foto, location.href).href}`;
-  }
   $("c-enviar").href = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`;
 }
 
